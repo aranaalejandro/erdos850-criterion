@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or the results in PAPER.md, please cite it as below."
+title: "Erdos #850 - an exact criterion for rad(n(n+1)(n+2)) >= n, and an exact scan to 10^10"
+abstract: >-
+  Verified partial result on Erdos problem #850: an exact elementary criterion deciding
+  R(n) = rad(n(n+1)(n+2)) >= n via the square parts of n, n+1, n+2; R(n) >= n on an explicit
+  set of natural density 0.657777516650525; O(X^(2/3)) bound on the exceptional set; and an
+  exact certified scan for all n <= 10^10. The problem itself remains open.
+authors:
+  - family-names: "Arana"
+    given-names: "J. Alejandro"
+date-released: "2026-12-22"
+license: MIT
+type: software
+keywords:
+  - Erdos problems
+  - radical
+  - squarefree
+  - computational number theory
