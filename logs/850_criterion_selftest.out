@@ -1,0 +1,4 @@
+child[planted violation rad(997): 997 -> 1] exit=10: VIOLATION: Lemma 1 rad(m)=s_i rad(t_i)/g_i fails at m=997
+child[restored control] exit=0: CONTROL_OK
+regression n=6,80,512: OK
+SELFTEST_OK: planted violation -> exit 10, restored control -> exit 0, regression OK
