@@ -1,0 +1,42 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show compiler and python
+        run: |
+          cc --version | head -1
+          python3 --version
+
+      - name: Criterion self-test (planted violation -> 10, control -> 0)
+        run: python3 checks/850_criterion.py --self-test
+
+      - name: Criterion and densities, n <= 2*10^5
+        run: python3 checks/850_criterion.py --limit 200000 --density
+
+      - name: Scan self-test (control -> 0, planted violation -> 10)
+        run: python3 checks/850_scan.py --self-test
+
+      - name: Exact scan, n <= 10^7
+        run: python3 checks/850_scan.py --limit 10000000 --block 1048576 --threads 2
+
+      - name: Assert the pinned C source hash
+        run: |
+          python3 - <<'PY'
+          import hashlib, re, pathlib, sys
+          src = pathlib.Path("checks/850_scan.py").read_text()
+          body = re.search(r'C_SOURCE = r"""(.*?)"""', src, re.S).group(1)
+          h = hashlib.sha256(body.encode()).hexdigest()
+          want = "1ad6b4554b06a580350242efe6edcf03472df7cc41984ac1102fec4024588aac"
+          print("sha256(C_SOURCE) =", h)
+          sys.exit(0 if h == want else 1)
+          PY
