@@ -1,0 +1,21 @@
+sha256(C_SOURCE)=1ad6b4554b06a580350242efe6edcf03472df7cc41984ac1102fec4024588aac
+LIMIT=10000000000 BLOCK=4194304 THREADS=8
+count R<n (VIOLATIONS): 0
+count R<2n: 0
+count R<3n: 0
+count R<4n: 2
+count R<5n: 3
+count R<6n: 3
+count R=3n: 1
+count 4R=15n: 1
+list R<5n: 2 8 48
+min R/n for n>=3: 3.750000000 at n=8
+count rad(n)rad(n+1)<n: 1409
+class A (all n+i 4th-power-free; Theorem 2): count=7773734281 fail=0 minR/n(n>=3)=3.750000000 at n=8
+class B (<=1 prime p^4|some n+i; observation): count=2143202480 fail=0 minR/n(n>=3)=4.375000000 at n=48
+simple inequality radT*Q>=delta*T^2 failures (necessary only): 0
+exact Theorem-1 criterion mismatches/nondiv: 0
+trial-division audit: 9540 checks, 0 failures
+checksum=04c89bb6d7e888d4 blocks=2385
+RESULT OK
+python3 850_scan.py --limit 10000000000 --block 4194304 --threads 8  1476.23s user 18.29s system 535% cpu 4:38.85 total
