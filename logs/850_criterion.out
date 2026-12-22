@@ -1,0 +1,14 @@
+density class A = 0.777373428768810
+density class B = 0.991693666735213 (exactly one A_p: 0.214320237966403)
+density class C = 0.008306333264787 (Euler-product tail bound 1.3e-19)
+density Theorem-2 residues (n odd or n=2,4 mod 8) AND 4th-power-free = 0.657777516650525
+limit=200000
+class A (every n+i 4th-power-free): 155481 (0.777405); of these Theorem-2 residues: 131557
+class B (exactly one p^4 | some n+i): 42861 (0.214305)
+class C (>=2 primes p^4 | some n+i): 1658 (0.008290)
+small-ratio list {n: R(n) < 5n} = [2, 8, 48]
+min R(n)/n for n >= 3 = 3.75 at n=8
+G>1 for 66956 of 200000 n; max G = 399 at n=6858
+min A(n)=radT*Q/(delta*T^2) = 3.000000000 at n=2
+simple inequality A(n)>=1 failures: 0 (necessary condition only; G>1: A>=G is the exact one)
+RESULT OK: all invariants hold for 1 <= n <= 200000
